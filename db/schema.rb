@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_01_30_140340) do
+ActiveRecord::Schema[8.0].define(version: 2025_01_30_164010) do
   create_table "photos", force: :cascade do |t|
     t.string "url"
     t.string "author"
@@ -18,5 +18,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_30_140340) do
     t.integer "height"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "favorite", default: false, null: false
   end
 end

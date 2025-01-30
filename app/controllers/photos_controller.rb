@@ -33,7 +33,11 @@ class PhotosController < ApplicationController
   # PATCH/PUT /photos/1
   def update
     if @photo.update(photo_params)
-      redirect_to @photo, notice: "Photo was successfully updated.", status: :see_other
+      # simulate slow response
+      sleep 0.5
+
+      # enable refreshing in the same browser
+      render turbo_stream: turbo_stream.refresh(request_id: nil)
     else
       render :edit, status: :unprocessable_entity
     end
@@ -53,6 +57,6 @@ class PhotosController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def photo_params
-      params.expect(photo: [ :url, :author, :width, :height ])
+      params.expect(photo: [ :url, :author, :width, :height, :favorite ])
     end
 end
