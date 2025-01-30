@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  url: MyString
+  author: MyString
+  width: 1
+  height: 1
+
+two:
+  url: MyString
+  author: MyString
+  width: 1
+  height: 1
