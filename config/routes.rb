@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  patch "carts/update"
+
   resources :photos
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
