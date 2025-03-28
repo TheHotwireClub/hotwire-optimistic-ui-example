@@ -32,15 +32,16 @@ class PhotosController < ApplicationController
 
   # PATCH/PUT /photos/1
   def update
-    if @photo.update(photo_params)
-      # simulate slow response
-      sleep 0.5
+    # simulate slow response
+    sleep 0.5
 
-      # enable refreshing in the same browser
-      render turbo_stream: turbo_stream.refresh(request_id: nil)
+    if @photo.update(photo_params)
     else
-      render :edit, status: :unprocessable_entity
+      flash[:alert] = "Your changes could not be saved."
     end
+
+    # enable refreshing in the same browser
+    render turbo_stream: turbo_stream.refresh(request_id: nil)
   end
 
   # DELETE /photos/1
