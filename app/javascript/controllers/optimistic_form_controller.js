@@ -8,6 +8,11 @@ export default class extends Controller {
 
     document.body.appendChild(templateClone);
   }
-}
 
-// TODO custom stream action to increment cart counter https://turbo.hotwired.dev/handbook/streams#custom-actions
+  refresh() {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<turbo-stream action="refresh"></turbo-stream>',
+    );
+  }
+}
