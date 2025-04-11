@@ -5,9 +5,7 @@
       <%= optimistic_form_with url: carts_update_path, method: :patch, html: { class: "text-white" } do |form| %>
         <%= form.hidden_field :photo_id, value: photo.id %>
 
-        <%= form.optimistic_template do %>
-          <%= turbo_stream_action_tag :update, target: "cart-items-count", template: (@cart_items_count + 1).to_s %>
-        <% end %>
+        <%= form.optimistic_template "cart-items-count", (@cart_items_count + 1) %>
 
         <%= form.button do %>
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -19,9 +17,7 @@
       <%= optimistic_form_for photo, html: { class: "text-white" } do |form| %>
         <%= form.hidden_field :favorite, value: !photo.favorite %>
 
-        <%= form.optimistic_template do %>
-          <%= turbo_stream_action_tag :update, target: dom_id(photo, "favorite-form-button"), template: favorite_button_icon(!photo.favorite) %>
-        <% end %>
+        <%= form.optimistic_template dom_id(photo, "favorite-form-button"), favorite_button_icon(!photo.favorite) %>
 
         <%= form.button id: dom_id(photo, "favorite-form-button") do %>
           <%= favorite_button_icon(photo.favorite) %>
