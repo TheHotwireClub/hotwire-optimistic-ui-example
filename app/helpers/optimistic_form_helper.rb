@@ -4,7 +4,11 @@ module OptimisticFormHelper
 
     enrich_form_with_optimistic_options(options)
 
-    form_for(record, **options, &block)
+    form_for(record, **options) do |form|
+      concat form.optimistic_hidden_field
+
+      concat capture(form, &block)
+    end
   end
 
   def optimistic_form_with(**options, &block)
@@ -12,7 +16,11 @@ module OptimisticFormHelper
 
     enrich_form_with_optimistic_options(options)
 
-    form_with(**options, &block)
+    form_with(**options) do |form|
+      concat form.optimistic_hidden_field
+
+      concat capture(form, &block)
+    end
   end
 
   private

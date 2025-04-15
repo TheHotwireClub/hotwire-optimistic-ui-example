@@ -2,9 +2,11 @@
   <div class="group relative overflow-hidden rounded-lg bg-gray-100 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-100">
     <%= image_tag photo.url, width: 512, height: 512 %>
     <div class="absolute inset-x-0 top-0 h-full flex flex-col items-end justify-end overflow-hidden rounded-lg p-4">
-      <%= optimistic_form_with url: carts_update_path, method: :patch, html: { class: "text-white" } do |form| %>
-        <%= form.hidden_field :photo_id, value: photo.id %>
-
+      <%= optimistic_form_with url: carts_update_path,
+                               method: :patch,
+                               attribute_name: :photo_id,
+                               value: photo.id,
+                               html: { class: "text-white" } do |form| %>
         <%= form.optimistic_template "cart-items-count", (@cart_items_count + 1) %>
 
         <%= form.button do %>
@@ -14,9 +16,7 @@
         <% end %>
       <% end %>
 
-      <%= optimistic_form_for photo, html: { class: "text-white" } do |form| %>
-        <%= form.hidden_field :favorite, value: !photo.favorite %>
-
+      <%= optimistic_form_for photo, attribute_name: :favorite, value: !photo.favorite, html: { class: "text-white" } do |form| %>
         <%= form.optimistic_template dom_id(photo, "favorite-form-button"), favorite_button_icon(!photo.favorite) %>
 
         <%= form.button id: dom_id(photo, "favorite-form-button") do %>
