@@ -32,14 +32,23 @@ class PhotosController < ApplicationController
 
   # PATCH/PUT /photos/1
   def update
-    if @photo.update(photo_params)
-      # simulate slow response
-      sleep 0.5
+    # simulate slow response
+    sleep 0.5
 
-      # enable refreshing in the same browser
-      render turbo_stream: turbo_stream.refresh(request_id: nil)
+    if ENV["DEMO_FAILURE"]
+      # Assign attributes manually
+      @photo.assign_attributes(photo_params)
+
+      # Use save with the custom validation context
+      if @photo.save(context: :demo_failure)
+      else
+        flash[:alert] = "Your changes could not be saved."
+      end
     else
-      render :edit, status: :unprocessable_entity
+      if @photo.update(photo_params)
+      else
+        flash[:alert] = "Your changes could not be saved."
+      end
     end
   end
 
@@ -50,13 +59,13 @@ class PhotosController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_photo
-      @photo = Photo.find(params.expect(:id))
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_photo
+    @photo = Photo.find(params.expect(:id))
+  end
 
-    # Only allow a list of trusted parameters through.
-    def photo_params
-      params.expect(photo: [ :url, :author, :width, :height, :favorite ])
-    end
+  # Only allow a list of trusted parameters through.
+  def photo_params
+    params.expect(photo: [ :url, :author, :width, :height, :favorite ])
+  end
 end
